@@ -46,12 +46,14 @@
   </figure>
 
   <dl class="facts">
+    <div><dt>Course</dt><dd>MEC 569 Aerial Robotics, Stony Brook (Fall 2026)</dd></div>
+    <div><dt>Team</dt><dd>Sahil Aggarwal, Isaac Lalicic, Benny Wen</dd></div>
+    <div><dt>My role</dt><dd>Control loop, tuning and testing, sonar mapping code, build and soldering</dd></div>
     <div><dt>Mission</dt><dd>Fly a narrowing corridor, avoid the walls, land in the net</dd></div>
     <div><dt>Sensing</dt><dd>Two ultrasonic sonars, one per wall</dd></div>
     <div><dt>Control</dt><dd>PD rudder control at 25&nbsp;Hz</dd></div>
     <div><dt>Hardware</dt><dd>Seeed ESP32-S3, foam board, 3D-printed mounts, carbon fiber</dd></div>
   </dl>
-  <!-- TODO (Sahil): add Course, Team and My role to the facts box, and a "My contribution" section. -->
 
   <h2>Results at a glance</h2>
   <div class="stats">
@@ -61,6 +63,15 @@
     <div class="stat"><b>0.4 s</b><span>Rudder lag the controller has to work around</span></div>
   </div>
   <p>In the final flight the glider sensed both walls, made no contact, flew the full length and landed in the net.</p>
+
+  <h2>My contribution</h2>
+  <ul>
+    <li>Wrote the control loop that steers the rudder from the sonar readings.</li>
+    <li>Did much of the tuning and flight testing that got the glider to a clean final flight.</li>
+    <li>Wrote the code that turns the sonar readings into a map of the glider's path down the corridor.</li>
+    <li>Helped build the glider, including the soldering.</li>
+  </ul>
+  <p>Teammates designed the CAD, fuselage and 3D-printed mounts, and built the Wi-Fi link and phone app.</p>
 
   <h2>The design</h2>
   <div class="figs">
@@ -124,8 +135,8 @@
   <figure>
     <img src="../images/glider/corridor-track.png" width="1200" height="731" loading="lazy"
          alt="Top-down plot of the glider's path across the corridor over time, staying inside the grey band between the left and right walls">
-    <figcaption>The glider's position across the corridor over time. The grey band is its wingspan; it stays clear of
-      both walls all the way down.</figcaption>
+    <figcaption>The glider's position across the corridor over time, from the sonar mapping code I wrote. The grey band
+      is its wingspan; it stays clear of both walls all the way down.</figcaption>
   </figure>
   <p><a class="btn" href="https://drive.google.com/file/d/1tuS9AnNAYFhVyc89tZ-zmW_lWZqjLNdl/view" target="_blank" rel="noopener">Watch the flight video &rarr;</a></p>
   <!-- TODO (Sahil): confirm the Drive video is shared as "Anyone with the link can view". -->
