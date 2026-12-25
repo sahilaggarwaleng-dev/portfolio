@@ -118,9 +118,15 @@ header.site nav a:hover { color: var(--text); text-decoration: none; }
   display: grid; grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr)); gap: 14px;
   margin: -24px 0 56px;
 }
-.highlights div { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; }
-.highlights b { display: block; font-size: 1.5rem; line-height: 1.2; color: var(--accent); }
-.highlights span { color: var(--body); font-size: 0.88rem; }
+.highlights a {
+  display: block; position: relative; overflow: hidden; color: var(--text);
+  background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 18px 18px 16px;
+  box-shadow: 0 1px 2px rgba(27, 36, 48, 0.04); transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+}
+.highlights a::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 4px; background: linear-gradient(90deg, var(--accent), #5aa7f0); }
+.highlights a:hover { transform: translateY(-3px); border-color: var(--accent); box-shadow: 0 10px 24px rgba(27, 36, 48, 0.10); text-decoration: none; }
+.highlights b { display: block; font-size: 1.75rem; line-height: 1.15; color: var(--accent); letter-spacing: -0.5px; margin-bottom: 6px; }
+.highlights span { display: block; color: var(--body); font-size: 0.9rem; line-height: 1.5; }
 
 /* Previous / next project */
 .pager { display: flex; justify-content: space-between; gap: 16px; margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--line); }
