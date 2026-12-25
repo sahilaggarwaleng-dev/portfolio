@@ -68,6 +68,8 @@ Project pages load the stylesheet as `../style.css` and link home as `../index.h
 - **Autonomous fixed-wing glider**: source is the 4-slide "Fixed Wing Video Prez" deck. Sonar-guided glider, PD rudder loop at 25 Hz, Seeed ESP32-S3, 4/4 goals in the final flight. MEC 569, Fall 2026, same team of 3 as Crazyflie. Sahil: control loop, much of the tuning/testing, sonar-to-map code, helped build and solder. NOT his: CAD, fuselage, mounts, Wi-Fi/app. Videos: Sahil will send later. Do not use the video thumbnail (shows a person).
 - **I-Corps customer discovery** (NY I-Corps Lean Bootcamp, Spring 2023, part of the LIHTI fellowship): team of three, Sahil was Co-Entrepreneurial Lead. 20 interviews in three weeks (resume). Do NOT name teammates, interviewees or companies. Do not quote the technology's performance claims. Pending from Sahil: his personal contributions and "what I learned about working with people"; whether the technology can be described publicly (currently described generically).
 - Home page has a "Beyond the technical work" section; each item links to its proof.
+- Project card order (Sahil): Crazyflie, Pangolin, Injection molding, Glider, EV, I-Corps, F-16 last. Pager follows the same order.
+- Crazyflie card uses the team's own drone diagram; the deck's only drone photo is a Bitcraze stock image (do not use). Swap in a real photo if Sahil sends one.
 - **Ford E450 and school bus EV conversions**: industry work at Unique Electric Solutions.
 
 ## Rules
