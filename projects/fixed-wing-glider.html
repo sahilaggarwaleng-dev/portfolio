@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Autonomous Glider | Sahil Aggarwal</title>
+  <meta name="description" content="An autonomous fixed-wing glider that flies down a narrowing corridor using two sonars and a 25 Hz rudder control loop, avoiding the walls and landing in the net.">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <link rel="canonical" href="https://sahilaggarwal.dev/projects/fixed-wing-glider.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Sahil Aggarwal">
+  <meta property="og:title" content="Autonomous Glider | Sahil Aggarwal">
+  <meta property="og:description" content="An autonomous fixed-wing glider that flies down a narrowing corridor using two sonars and a 25 Hz rudder control loop, avoiding the walls and landing in the net.">
+  <meta property="og:url" content="https://sahilaggarwal.dev/projects/fixed-wing-glider.html">
+  <meta property="og:image" content="https://sahilaggarwal.dev/images/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="../index.html">Sahil Aggarwal<span class="cred">, EIT</span></a>
+    <nav><a href="../index.html#projects">Projects</a><a href="../experience.html">Experience</a><a href="../index.html#contact">Contact</a></nav>
+  </div>
+</header>
+
+<main class="wrap project">
+  <a class="back" href="../index.html#projects">&larr; All projects</a>
+  <div class="eyebrow">Aerial robotics &middot; Embedded control</div>
+  <h1>Autonomous Fixed-Wing Glider</h1>
+  <p class="summary">
+    A hand-built glider that flies itself down a narrowing corridor. Two sonars on the nose watch the walls, and a
+    25&nbsp;Hz control loop steers the rudder to hold the line, so it clears the narrowest point without touching
+    either wall and lands in the net.
+  </p>
+
+  <figure>
+    <img src="../images/glider/cad.jpg" width="1200" height="580"
+         alt="CAD render of the glider: transparent foam-board fuselage, wide wing with carbon fiber stiffeners, blue sonar mounts on the nose, the flight board under the wing and an orange 3D-printed tail with rudder">
+    <figcaption>The design in CAD: foam-board fuselage shown transparent, sonar mounts on the nose (blue), carbon fiber
+      stiffeners in the wing, and a 3D-printed tail and rudder mount (orange).</figcaption>
+  </figure>
+
+  <dl class="facts">
+    <div><dt>Mission</dt><dd>Fly a narrowing corridor, avoid the walls, land in the net</dd></div>
+    <div><dt>Sensing</dt><dd>Two ultrasonic sonars, one per wall</dd></div>
+    <div><dt>Control</dt><dd>PD rudder control at 25&nbsp;Hz</dd></div>
+    <div><dt>Hardware</dt><dd>Seeed ESP32-S3, foam board, 3D-printed mounts, carbon fiber</dd></div>
+  </dl>
+  <!-- TODO (Sahil): add Course, Team and My role to the facts box, and a "My contribution" section. -->
+
+  <h2>Results at a glance</h2>
+  <div class="stats">
+    <div class="stat"><b>4 / 4</b><span>Goals met in the final flight</span></div>
+    <div class="stat"><b>25 Hz</b><span>Sense-and-steer loop</span></div>
+    <div class="stat"><b>~2 s</b><span>From launch to the net</span></div>
+    <div class="stat"><b>0.4 s</b><span>Rudder lag the controller has to work around</span></div>
+  </div>
+  <p>In the final flight the glider sensed both walls, made no contact, flew the full length and landed in the net.</p>
+
+  <h2>The design</h2>
+  <div class="figs">
+    <figure class="photo">
+      <img src="../images/glider/glider-hand.jpg" width="1000" height="440" loading="lazy"
+           alt="The finished glider held up by hand in the lab, showing the flat foam-board fuselage with electronics and sonars mounted along it">
+      <figcaption>The finished glider. Everything mounts flat to the foam-board fuselage.</figcaption>
+    </figure>
+    <figure class="photo">
+      <img src="../images/glider/in-flight.jpg" width="815" height="424" loading="lazy"
+           alt="The glider in flight down the corridor, slightly blurred by motion, with the orange tail visible">
+      <figcaption>In flight down the corridor.</figcaption>
+    </figure>
+  </div>
+  <ul>
+    <li><b>Fuselage:</b> a laser-cut foam-board profile that carries every component and also acts as the main
+      vertical aerodynamic surface. That's why everything is mounted as flat as possible, with the wires taped down.</li>
+    <li><b>Sonar mounts:</b> 3D-printed holders on the nose that point at the left and right walls. A second variant
+      pointed down to sense distance to the ground.</li>
+    <li><b>Carbon fiber rods:</b> one added to the fuselage to survive crashes, and one added to the wing after it was seen
+      flexing in flight. Neither weighs more than a gram.</li>
+    <li><b>Tail mount:</b> a 3D-printed servo and rudder mount that keeps the servo and control surface rigid relative
+      to each other and made assembly simpler.</li>
+    <li><b>Seeed ESP32-S3 with a Wi-Fi antenna:</b> firmware updates over Wi-Fi without unplugging the battery, plus
+      live data streaming to a phone app to visualize performance and spot faults.</li>
+  </ul>
+
+  <h2>Sensing and control</h2>
+  <p>
+    The corridor is about 215 inches long and narrows toward the net, and the whole flight lasts about two seconds,
+    so the controller gets very few chances to correct. The near wall carries the loop; the far wall is mostly
+    estimated. Twenty-five times a second, the glider:
+  </p>
+  <ol class="timeline">
+    <li><b>Times the echoes</b><span>Both sonars ping together.</span></li>
+    <li><b>Rejects stray echoes</b><span>A sudden jump in distance only counts if three readings in a row agree.</span></li>
+    <li><b>Measures the error <i>e</i></b><span>The distance to the near wall compared with the ideal line down the corridor.</span></li>
+    <li><b>Fires a rudder pulse</b><span>Sized to the error, fading out over 0.15&nbsp;s:
+      rudder = <i>k<sub>p</sub></i>&middot;<i>e</i> + <i>k<sub>d</sub></i>&middot;<i>de/dt</i>.</span></li>
+  </ol>
+  <p>The short, fading pulses matter because the rudder takes about 0.4&nbsp;s to act. Holding a large deflection
+    would overshoot long before the correction showed up.</p>
+
+  <h2>Testing and iteration</h2>
+  <ul>
+    <li><b>Sonar layout:</b> early versions pointed one sonar down to sense the ground and help with trim. The final
+      version uses one sonar per wall, since the walls are what the glider actually has to avoid.</li>
+    <li><b>Launch setup:</b> the glider is launched from a rail by a band, with the pull-back and launch angle tuned
+      to the distance it needs to fly and the height it lands at.</li>
+    <li><b>Wing stiffness:</b> flexure seen in early flights led to the carbon fiber wing rod.</li>
+  </ul>
+
+  <h2>Flight data</h2>
+  <p>The flight code logs every loop to a CSV file, so every flight can be checked against what the glider saw and did.</p>
+  <figure>
+    <img src="../images/glider/wall-distance.png" width="1200" height="726" loading="lazy"
+         alt="Plot of distance to the left and right walls over time from launch, with echo status bars and the rudder command below">
+    <figcaption>Distance to each wall over the flight, with whether each sonar heard a wall, and the rudder command
+      underneath. The vertical line marks launch.</figcaption>
+  </figure>
+  <figure>
+    <img src="../images/glider/corridor-track.png" width="1200" height="731" loading="lazy"
+         alt="Top-down plot of the glider's path across the corridor over time, staying inside the grey band between the left and right walls">
+    <figcaption>The glider's position across the corridor over time. The grey band is its wingspan; it stays clear of
+      both walls all the way down.</figcaption>
+  </figure>
+  <p><a class="btn" href="https://drive.google.com/file/d/1tuS9AnNAYFhVyc89tZ-zmW_lWZqjLNdl/view" target="_blank" rel="noopener">Watch the flight video &rarr;</a></p>
+  <!-- TODO (Sahil): confirm the Drive video is shared as "Anyone with the link can view". -->
+  <nav class="pager" aria-label="More projects">
+    <a href="crazyflie.html"><small>&larr; Previous</small>Crazyflie Autonomous Navigation</a>
+    <a class="next" href="ev-conversion.html"><small>Next &rarr;</small>EV Conversions</a>
+  </nav>
+</main>
+
+<footer><div class="wrap">&copy; <span id="year"></span> Sahil Aggarwal</div></footer>
+<script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+</body>
+</html>
