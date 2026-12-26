@@ -15,7 +15,7 @@ A personal engineering portfolio for Sahil Aggarwal, hosted at his own domain, h
 
 ## Intended file structure
 ```
-index.html                      home: intro, highlights, skills, projects, beyond, experience SUMMARY, education, contact
+index.html                      home: intro, highlights, skills, research/writing/communication, projects, experience SUMMARY, education, contact
 experience.html                 full experience detail + resume download (home has only a short summary; Sahil asked). Each role is a card with its company logo (images/logos/) and a small SVG icon per theme sub-label
 style.css                       shared light theme styles (colors are CSS variables in :root)
 Sahil-Aggarwal-Resume.pdf       public resume (version WITHOUT phone number)
@@ -58,7 +58,7 @@ Project pages load the stylesheet as `../style.css` and link home as `../index.h
 - Senior Intern at Unique Electric Solutions, January 2024 to January 2026, on Ford E450 and school bus EV conversion projects.
 - Skills: see resume.pdf; SolidWorks, Fusion 360, Altium, MATLAB, Python, fabrication, control systems. No FEA.
 - Experience bullets: Sahil supplied a detailed list (Nov 2026) that supersedes the resume where they differ. Build count is 15+ (Sahil confirmed). Never mention the FUZO program or any client/partner names (e.g. SCS) on the site. Sahil handled much of the procurement at both UES and UTS (vendors, orders, cheapest options, hard-to-find parts). Dropped as minor: tool evaluation, shop-floor organization, machine cleaning.
-- Looking for robotics and mechatronics roles.
+- Looking for robotics and mechatronics roles AND broader roles such as technical advisor (patent/IP), technical specialist. Keep the site balanced: engineering proof plus research, writing and communication.
 
 ### Projects
 - **Pangolin-inspired magnetic soft robot** (MEC 520 Smart Materials and Structures, Prof. Yao, May 2026): team of four (Sahil Aggarwal, Ishaan Jain, Omar Khan, Andrew Yancovitz). Kite-shaped scale redesign of Soon et al. 2023 for multi-axis bending. Source: Group 7 design report. Sahil wrote the bulk of the report (not all of it), did the calculations, helped with prototyping.
@@ -67,7 +67,7 @@ Project pages load the stylesheet as `../style.css` and link home as `../index.h
 - **Crazyflie autonomous navigation** (MEC 569, Stony Brook): team Sahil Aggarwal, Isaac Lalicic, Benny Wen. Python state machine (logandfly, sim_room, map_replay). Source: presentation deck. Sahil wrote the flight/mission code and a sensor test script; a teammate did logging and graphs.
 - **Autonomous fixed-wing glider**: source is the 4-slide "Fixed Wing Video Prez" deck. Sonar-guided glider, PD rudder loop at 25 Hz, Seeed ESP32-S3, 4/4 goals in the final flight. MEC 569, Fall 2026, same team of 3 as Crazyflie. Sahil: control loop, much of the tuning/testing, sonar-to-map code, helped build and solder. NOT his: CAD, fuselage, mounts, Wi-Fi/app. Videos: Sahil will send later. Do not use the video thumbnail (shows a person).
 - **I-Corps customer discovery** (NY I-Corps Lean Bootcamp, Spring 2023, part of the LIHTI fellowship): team of three, Sahil was Co-Entrepreneurial Lead. 20 interviews in three weeks (resume). Do NOT name teammates, interviewees or companies. Do not quote the technology's performance claims. Pending from Sahil: his personal contributions and "what I learned about working with people"; whether the technology can be described publicly (currently described generically).
-- Home page has a "Beyond the technical work" section; each item links to its proof.
+- Home page has a "Research, writing and communication" section (was "Beyond the technical work"), placed between Skills and Projects; each item links to its proof. Skills opens with Research & Communication and Technical Domains groups.
 - Project card order (Sahil): Crazyflie, Pangolin, Injection molding, Glider, EV, I-Corps, F-16 last. Pager follows the same order.
 - Crazyflie card uses the team's own drone diagram; the deck's only drone photo is a Bitcraze stock image (do not use). Swap in a real photo if Sahil sends one.
 - **Ford E450 and school bus EV conversions**: industry work at Unique Electric Solutions.
